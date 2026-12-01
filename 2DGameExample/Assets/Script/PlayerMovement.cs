@@ -16,6 +16,8 @@ public class PlayerMovement : MonoBehaviour
     public Sprite girlright;
 
     public GameObject Weapon;
+    public GameObject Spawner;
+    public ThirtySecondTimer spawnScript;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -27,7 +29,9 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         Movement();
-    }
+
+        
+}
 
     void Movement()
     {
@@ -67,5 +71,21 @@ public class PlayerMovement : MonoBehaviour
         }
 
         rb.linearVelocity = new Vector2(speedX, speedY);
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("SafeZone"))
+        {
+            spawnScript.spawnEnemies = false;
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("SafeZone"))
+        {
+            spawnScript.spawnEnemies = true;
+        }
     }
 }
