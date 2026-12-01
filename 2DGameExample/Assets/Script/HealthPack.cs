@@ -22,6 +22,7 @@ public class HealthPack : MonoBehaviour
     {
         if(other.CompareTag("Player"))
         {
+            playerHealth = other.GetComponent<PlayerHealth>();
             if (Convert.ToInt32(playerHealth) < 90)
             {
                 playerHealth.health += 10;
