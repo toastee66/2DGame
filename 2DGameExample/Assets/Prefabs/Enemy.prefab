@@ -151,4 +151,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e91708f9887fac4394b06d5825c0f18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  enemyHealth: 10
+  enemyHealth: 22
+  speed: 2
