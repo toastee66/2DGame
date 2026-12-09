@@ -70,6 +70,13 @@ public class PlayerMovement : MonoBehaviour
             speedY = 0;
         }
 
+        // speed boost
+        if (Keyboard.current.mKey.isPressed)
+        {
+            speedX *= 1.8f;
+            speedY *= 1.8f;
+        }
+
         rb.linearVelocity = new Vector2(speedX, speedY);
     }
 
