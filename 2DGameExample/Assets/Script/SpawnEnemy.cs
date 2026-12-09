@@ -9,6 +9,8 @@ public class ThirtySecondTimer : MonoBehaviour
     public GameObject healthPack;
     public GameObject spawnPoint;
 
+    public PlayerXP playerXP;
+
     public bool reset = true;
     public bool spawnEnemies = true;
 
@@ -45,7 +47,7 @@ public class ThirtySecondTimer : MonoBehaviour
             posX = pos.x + Random.Range(-1f, 1f);
             posY = pos.y + Random.Range(-1f, 1f);
             pos = new Vector3(posX, posY);
-            Instantiate(enemy, pos, Quaternion.identity);
+            GameObject newEnemy = Instantiate(enemy, pos, Quaternion.identity);
             coinFlip = Random.Range(0, 2);
             if (coinFlip == 1)
             {
@@ -54,7 +56,7 @@ public class ThirtySecondTimer : MonoBehaviour
                 posY = Random.Range(-1f, 1f);
                 pos = pos - new Vector3(posX, posY);
                 GameObject pack = Instantiate(healthPack, pos, Quaternion.identity);
-                            }
+            }
         }
         reset = true;
     }
